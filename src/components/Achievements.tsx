@@ -7,14 +7,24 @@ import { FaTrophy } from 'react-icons/fa';
 const achievements = [
   {
     icon: FaTrophy,
-    title: '🏆 3rd Place — Hackathon 2K25',
+    title: '🏆 3rd Place — 7-Hour Coding Challenge',
     description:
-      'Secured 3rd Place in a 7-hour Coding Challenge at Malla Reddy University, demonstrating strong problem-solving, debugging, and full-stack development skills across multiple competitive rounds.',
+      'Secured 3rd Place in a 7-hour Coding Challenge at Malla Reddy University, demonstrating strong problem-solving, debugging, and full-stack development skills.',
     metric: '3rd',
     metricLabel: 'Place Winner',
     link: 'https://drive.google.com/file/d/1YrW9Zbwr8T1y93-hE2FfxUAYaIqFucwx/view?usp=sharing',
     color: 'primary',
     highlight: true,
+  },
+  {
+    icon: FiCode,
+    title: 'Hackathon 2K25',
+    description: 'Participated in Hackathon 2K25 at Malla Reddy University, focusing on collaborative web development and rapid prototyping.',
+    metric: '1',
+    metricLabel: 'Participation',
+    link: 'https://drive.google.com/file/d/1r-pmY_LzN0NBZXmBXQyKHOn-QGra3cDG/view?usp=sharing',
+    color: 'primary',
+    highlight: false,
   },
   {
     icon: FiUsers,
