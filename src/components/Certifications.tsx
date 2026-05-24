@@ -6,6 +6,14 @@ import { FaJava, FaPython } from 'react-icons/fa';
 
 const certifications = [
   {
+    title: 'Programming in Java (Elite + Top 1%, 100/100)',
+    issuer: 'NPTEL, IIT Kharagpur',
+    date: 'Apr 2026',
+    icon: FaJava,
+    link: 'https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S75620170904262873',
+    color: '#ED8B00',
+  },
+  {
     title: 'Java Full Stack Developer Virtual Internship',
     issuer: 'EduSkills Academy (AICTE Supported)',
     date: 'Mar 2026',

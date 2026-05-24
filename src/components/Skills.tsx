@@ -20,8 +20,8 @@ const skillCategories = [
         icon: FaJava,
         color: '#ED8B00',
         depth: {
-          projects: 'Backend systems & API logic',
-          usage: 'Object-oriented programming, data structures',
+          projects: 'Elite + Top 1% (100/100) - NPTEL, IIT Kharagpur',
+          usage: 'Advanced OOP, Data Structures, Multithreading, Exception Handling',
           level: 'Advanced'
         }
       },

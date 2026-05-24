@@ -87,7 +87,7 @@ const Hero = () => {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold mb-6"
             >
               Hi, I'm{' '}
-              <span className="gradient-text">Vamshi Krishna Nagula</span>
+              <span className="gradient-text">Nagula Vamshikrishna</span>
             </motion.h1>
 
             {/* Typing Animation */}
@@ -120,7 +120,7 @@ const Hero = () => {
                 href={resumePDF}
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Vamshi_Krishna_Nagula_Resume.pdf"
+                download="Nagula_Vamshikrishna_Resume.pdf"
                 className="btn-outline-neon flex items-center justify-center gap-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -216,7 +216,7 @@ const Hero = () => {
                 {/* Profile Image */}
                 <img
                   src={profileImage}
-                  alt="Vamshi Krishna Nagula"
+                  alt="Nagula Vamshikrishna"
                   className="w-full h-full object-cover object-top"
                 />
 

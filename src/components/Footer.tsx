@@ -12,7 +12,7 @@ const Footer = () => {
           <div className="flex items-center gap-2 text-muted-foreground">
             <span className="text-xl font-heading font-bold gradient-text">VK</span>
             <span className="text-sm">
-              © {currentYear} Vamshi Krishna Nagula. All rights reserved.
+              © {currentYear} Nagula Vamshikrishna. All rights reserved.
             </span>
           </div>
 

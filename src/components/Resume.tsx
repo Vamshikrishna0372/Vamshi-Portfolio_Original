@@ -22,7 +22,7 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
 
       const opt = {
         margin: 0,
-        filename: 'Vamshi_Krishna_Nagula_Resume.pdf',
+        filename: 'Nagula_Vamshikrishna_Resume.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' as const }
@@ -58,7 +58,7 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
           <div className="flex items-center gap-3">
             <motion.a
               href={resumePDF}
-              download="Vamshi_Krishna_Nagula_Resume.pdf"
+              download="Nagula_Vamshikrishna_Resume.pdf"
               className="btn-gradient flex items-center gap-2 text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -96,7 +96,7 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
           {/* Header */}
           <div className="bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 text-white p-8">
             <h1 className="text-3xl md:text-4xl font-bold text-center mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              VAMSHI KRISHNA NAGULA
+              NAGULA VAMSHIKRISHNA
             </h1>
             <p className="text-center text-cyan-100 mb-4">
               AI & Full Stack Developer | MERN Stack | FastAPI | Machine Learning
@@ -275,6 +275,10 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
                 Certifications
               </h2>
               <ul className="text-sm text-gray-700 space-y-2">
+                <li>
+                  Programming in Java (Elite + Top 1%, 100/100) – NPTEL, IIT Kharagpur <br />
+                  <a href="https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S75620170904262873" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs font-bold">View Certificate (Ranked Top 1% Globally) <FiExternalLink size={10} /></a>
+                </li>
                 <li>Cambridge English: C1 Advanced (CEFR Level C1) – Cambridge Assessment English</li>
                 <li>
                   Certified Python Programmer (Licensed) – DataFlair <br />
