@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiDownload, FiArrowDown, FiTerminal } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiInstagram, FiDownload, FiArrowDown, FiTerminal } from 'react-icons/fi';
 import profileImage from '@/components/images/Vamshi.png';
 import resumePDF from './resume/Resume.pdf';
 
@@ -143,7 +143,7 @@ const Hero = () => {
                 <FiGithub size={24} />
               </motion.a>
               <motion.a
-                href="https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/"
+                href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 glass-card rounded-full text-muted-foreground hover:text-primary transition-colors"
@@ -151,6 +151,16 @@ const Hero = () => {
                 whileTap={{ scale: 0.9 }}
               >
                 <FiLinkedin size={24} />
+              </motion.a>
+              <motion.a
+                href="https://www.instagram.com/mr_vamshi__x9/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 glass-card rounded-full text-muted-foreground hover:text-primary transition-colors"
+                whileHover={{ scale: 1.1, y: -5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <FiInstagram size={24} />
               </motion.a>
             </motion.div>
           </motion.div>

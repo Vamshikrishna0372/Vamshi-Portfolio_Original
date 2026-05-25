@@ -4,7 +4,8 @@
   
   <p>
     <a href="https://github.com/Vamshikrishna0372"><img src="https://img.shields.io/github/followers/Vamshikrishna0372?style=social" alt="GitHub Followers" /></a>
-    <a href="https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/"><img src="https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin" alt="LinkedIn" /></a>
+    <a href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/"><img src="https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin" alt="LinkedIn" /></a>
+    <a href="https://www.instagram.com/mr_vamshi__x9/"><img src="https://img.shields.io/badge/Instagram-Profile-E4405F?logo=instagram" alt="Instagram" /></a>
     <a href="https://vamshi-portfolio-original.vercel.app/"><img src="https://img.shields.io/badge/Live-Demo-brightgreen?logo=vercel" alt="Live Demo" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="License" /></a>
   </p>
@@ -98,7 +99,8 @@ This project is not just a showcase—it's a demonstration of **bridging technic
 
 I'm always open to discussing new projects, creative ideas, or opportunities in **AI and Full-Stack development**.
 
-- 🔗 **LinkedIn**: [@Vamshikrishna-Nagula](https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/)
+- 🔗 **LinkedIn**: [@Vamshikrishna-Nagula](https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/)
+- 📸 **Instagram**: [@mr_vamshi__x9](https://www.instagram.com/mr_vamshi__x9/)
 - 📧 **Direct Email**: [nagulavamshi1453@gmail.com](mailto:nagulavamshi1453@gmail.com)
 - 🌐 **Web**: [vamshi-portfolio.vercel.app](https://vamshi-portfolio-original.vercel.app/)
 

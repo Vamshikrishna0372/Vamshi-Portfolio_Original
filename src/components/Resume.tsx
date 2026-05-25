@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiDownload, FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiExternalLink, FiX } from 'react-icons/fi';
+import { FiDownload, FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiInstagram, FiExternalLink, FiX } from 'react-icons/fi';
 import resumePDF from './resume/Resume.pdf';
 
 interface ResumeProps {
@@ -114,8 +114,11 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
               <a href="https://github.com/Vamshikrishna0372" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-200 transition-colors">
                 <FiGithub size={14} /> GitHub
               </a>
-              <a href="https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-200 transition-colors">
+              <a href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-200 transition-colors">
                 <FiLinkedin size={14} /> LinkedIn
+              </a>
+              <a href="https://www.instagram.com/mr_vamshi__x9/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-200 transition-colors">
+                <FiInstagram size={14} /> Instagram
               </a>
               <a href="https://vamshi-portfolio-dec25.vercel.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-200 transition-colors">
                 <FiExternalLink size={14} /> Portfolio
@@ -275,26 +278,66 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
                 Certifications
               </h2>
               <ul className="text-sm text-gray-700 space-y-2">
-                <li>
-                  Programming in Java (Elite + Top 1%, 100/100) – NPTEL, IIT Kharagpur <br />
-                  <a href="https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S75620170904262873" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs font-bold">View Certificate (Ranked Top 1% Globally) <FiExternalLink size={10} /></a>
+                <li className="p-3 rounded-lg bg-yellow-400/5 border-2 border-yellow-400/50 relative overflow-hidden">
+                  {/* Decorative corner tag for the resume */}
+                  <div className="absolute top-0 right-0 px-3 py-1 bg-yellow-400 text-black text-[9px] font-black uppercase tracking-tighter transform rotate-3 translate-x-2 -translate-y-1 shadow-md">
+                    TOP 1%
+                  </div>
+                  
+                  <div className="flex justify-between items-start pr-12">
+                    <div>
+                      <span className="font-bold text-gray-900 text-base">Programming in Java (Elite + Top 1%, 100/100)</span>
+                      <p className="text-gray-700 font-medium italic underline underline-offset-4 decoration-yellow-400/50 mt-0.5">NPTEL, IIT Kharagpur — Apr 2026</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" />
+                    <a href="https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S75620170904262873" target="_blank" rel="noopener noreferrer" className="text-cyan-700 inline-flex items-center gap-1 hover:underline text-xs font-black">
+                      VERIFY ELITE TOPPER CERTIFICATE <FiExternalLink size={10} />
+                    </a>
+                  </div>
                 </li>
-                <li>Cambridge English: C1 Advanced (CEFR Level C1) – Cambridge Assessment English</li>
                 <li>
-                  Certified Python Programmer (Licensed) – DataFlair <br />
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Java Full Stack Developer Virtual Internship</strong> – EduSkills Academy</span>
+                    <span className="text-gray-600 font-medium">Mar 2026</span>
+                  </div>
+                  <a href="https://drive.google.com/file/d/1mbMz80-6fxcpSUtih2J52j3PxOBv1Iwh/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
+                </li>
+                <li>
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Cambridge English: C1 Advanced (CEFR Level C1)</strong> – Cambridge University Press & Assessment</span>
+                    <span className="text-gray-600 font-medium">2025</span>
+                  </div>
+                  <a href="https://drive.google.com/file/d/1l9vClsxgRPPUHlIshNpGiQo3q8STJHT9/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
+                </li>
+                <li>
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Introduction to Python</strong> – DataFlair</span>
+                    <span className="text-gray-600 font-medium">Nov 2024</span>
+                  </div>
                   <a href="https://drive.google.com/file/d/1V1kD9mZFor7C-hBkQDBejofEO5nHPPWz/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
                 </li>
                 <li>
-                  Operating System Fundamentals – NPTEL (IIT Kharagpur) <br />
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Operating System Fundamentals</strong> – NPTEL (IIT Kharagpur)</span>
+                    <span className="text-gray-600 font-medium">Oct 2025</span>
+                  </div>
                   <a href="https://drive.google.com/file/d/1lGy3Yuwx_nDEMg1xKl28zpiE5OPkdPeD/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
                 </li>
                 <li>
-                  Java Programming – Mastering the Fundamentals – Scaler <br />
-                  <a href="https://drive.google.com/file/d/1n3kCxqZtalgHLlMeluprTmhiFtS6Sbq2/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Data Structures in C++</strong> – Scaler Topics</span>
+                    <span className="text-gray-600 font-medium">Aug 2025</span>
+                  </div>
+                  <a href="https://drive.google.com/file/d/1F8UIUbgMvCoECYdPpql6pnJEwk66cuDE/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
                 </li>
                 <li>
-                  Data Structures in C++ – Scaler <br />
-                  <a href="https://drive.google.com/file/d/1F8UIUbgMvCoECYdPpql6pnJEwk66cuDE/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
+                  <div className="flex justify-between items-start">
+                    <span><strong className="text-gray-900">Java Fundamentals</strong> – Scaler Topics</span>
+                    <span className="text-gray-600 font-medium">Aug 2025</span>
+                  </div>
+                  <a href="https://drive.google.com/file/d/1n3kCxqZtalgHLlMeluprTmhiFtS6Sbq2/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-cyan-600 inline-flex items-center gap-1 hover:underline text-xs">View Certificate <FiExternalLink size={10} /></a>
                 </li>
               </ul>
             </section>

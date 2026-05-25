@@ -12,6 +12,7 @@ const certifications = [
     icon: FaJava,
     link: 'https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S75620170904262873',
     color: '#ED8B00',
+    highlight: true,
   },
   {
     title: 'Java Full Stack Developer Virtual Internship',
@@ -23,14 +24,16 @@ const certifications = [
   },
   {
     title: 'Cambridge English: C1 Advanced (CEFR Level C1)',
-    issuer: 'Cambridge Assessment English',
+    issuer: 'Cambridge University Press & Assessment',
+    date: '2025',
     icon: FiAward,
     link: 'https://drive.google.com/file/d/1l9vClsxgRPPUHlIshNpGiQo3q8STJHT9/view?usp=sharing',
     color: '#E01E2E',
   },
   {
-    title: 'Certified Python Programmer',
+    title: 'Introduction to Python',
     issuer: 'DataFlair',
+    date: 'Nov 2024',
     icon: FaPython,
     link: 'https://drive.google.com/file/d/1V1kD9mZFor7C-hBkQDBejofEO5nHPPWz/view?usp=sharing',
     color: '#3776AB',
@@ -38,23 +41,26 @@ const certifications = [
   {
     title: 'Operating System Fundamentals',
     issuer: 'NPTEL (IIT Kharagpur)',
+    date: 'Oct 2025',
     icon: FiDatabase,
     link: 'https://drive.google.com/file/d/1lGy3Yuwx_nDEMg1xKl28zpiE5OPkdPeD/view?usp=sharing',
     color: '#0F62FE',
   },
   {
-    title: 'Java Programming Fundamentals',
-    issuer: 'Scaler',
-    icon: FaJava,
-    link: 'https://drive.google.com/file/d/1n3kCxqZtalgHLlMeluprTmhiFtS6Sbq2/view?usp=sharing',
-    color: '#ED8B00',
-  },
-  {
     title: 'Data Structures in C++',
-    issuer: 'Scaler',
+    issuer: 'Scaler Topics',
+    date: 'Aug 2025',
     icon: FiCode,
     link: 'https://drive.google.com/file/d/1F8UIUbgMvCoECYdPpql6pnJEwk66cuDE/view?usp=sharing',
     color: '#00f5ff',
+  },
+  {
+    title: 'Java Fundamentals',
+    issuer: 'Scaler Topics',
+    date: 'Aug 2025',
+    icon: FaJava,
+    link: 'https://drive.google.com/file/d/1n3kCxqZtalgHLlMeluprTmhiFtS6Sbq2/view?usp=sharing',
+    color: '#ED8B00',
   },
 ];
 
@@ -92,7 +98,7 @@ const Certifications = () => {
               href={cert.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group glass-card p-6 rounded-xl block relative overflow-hidden"
+              className={`group glass-card p-6 rounded-xl block relative overflow-hidden ${cert.highlight ? 'border-yellow-500/50 shadow-[0_0_20px_rgba(234,179,8,0.2)]' : ''}`}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: index * 0.1 }}
@@ -123,6 +129,15 @@ const Certifications = () => {
                   )}
                 </div>
 
+                {cert.highlight && (
+                  <div className="flex items-center gap-1.5 mb-2 px-2 py-1 rounded bg-yellow-500/10 border border-yellow-500/20 w-fit">
+                    <FiAward className="w-3.5 h-3.5 text-yellow-500" />
+                    <span className="text-[10px] font-bold text-yellow-500 uppercase tracking-widest">
+                      Ranked Top 1% Globally
+                    </span>
+                  </div>
+                )}
+
                 {/* Content */}
                 <h3 className="font-heading font-semibold text-foreground mb-1 group-hover:text-primary transition-colors leading-snug">
                   {cert.title}
@@ -130,16 +145,36 @@ const Certifications = () => {
                 <p className="text-sm text-muted-foreground mb-4">{cert.issuer}</p>
 
                 {/* Link indicator */}
-                <div className="flex items-center gap-1.5 text-sm font-medium mt-2 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: cert.color }}>
-                  <FiExternalLink className="w-4 h-4" />
-                  <span>View Certificate</span>
+                <div className="flex items-center justify-between mt-2">
+                  <div className="flex items-center gap-1.5 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: cert.color }}>
+                    <FiExternalLink className="w-4 h-4" />
+                    <span>View Certificate</span>
+                  </div>
+                  {cert.highlight && (
+                    <motion.div
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-yellow-500 text-black shadow-[0_0_10px_rgba(234,179,8,0.5)]"
+                    >
+                      TOPPER
+                    </motion.div>
+                  )}
                 </div>
               </div>
+
+              {/* Special highlight border for top 1% */}
+              {cert.highlight && (
+                <div className="absolute inset-0 border-2 border-yellow-500/30 rounded-xl animate-pulse pointer-events-none" />
+              )}
 
               {/* Hover glow */}
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-xl"
-                style={{ background: `radial-gradient(circle at bottom right, ${cert.color}10, transparent 70%)` }}
+                style={{
+                  background: cert.highlight
+                    ? `radial-gradient(circle at bottom right, rgba(234, 179, 8, 0.15), transparent 70%)`
+                    : `radial-gradient(circle at bottom right, ${cert.color}10, transparent 70%)`
+                }}
               />
             </motion.a>
           ))}

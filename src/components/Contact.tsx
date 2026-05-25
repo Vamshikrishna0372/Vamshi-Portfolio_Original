@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiSend } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiInstagram, FiSend } from 'react-icons/fi';
 import { toast } from 'sonner';
 
 const contactInfo = [
@@ -35,7 +35,12 @@ const socialLinks = [
   {
     icon: FiLinkedin,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/',
+    href: 'https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/',
+  },
+  {
+    icon: FiInstagram,
+    label: 'Instagram',
+    href: 'https://www.instagram.com/mr_vamshi__x9/',
   },
 ];
 

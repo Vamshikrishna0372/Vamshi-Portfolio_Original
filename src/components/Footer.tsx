@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiInstagram, FiMail } from 'react-icons/fi';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -28,13 +28,22 @@ const Footer = () => {
               <FiGithub className="w-5 h-5" />
             </motion.a>
             <motion.a
-              href="https://www.linkedin.com/in/vamshi-krishna-nagula-174b6833a/"
+              href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
               whileHover={{ y: -2 }}
             >
               <FiLinkedin className="w-5 h-5" />
+            </motion.a>
+            <motion.a
+              href="https://www.instagram.com/mr_vamshi__x9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              whileHover={{ y: -2 }}
+            >
+              <FiInstagram className="w-5 h-5" />
             </motion.a>
             <motion.a
               href="mailto:nagulavamshi1453@gmail.com"
