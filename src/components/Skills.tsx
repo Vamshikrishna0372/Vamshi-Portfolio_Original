@@ -65,8 +65,8 @@ const skillCategories = [
         icon: FaBrain,
         color: '#FF6B6B',
         depth: {
-          projects: 'Nexvigil (AI Object Detection), Sleep Analysis',
-          usage: 'YOLO, Deep Learning, Real-time inference',
+          projects: 'Nexvigil (AI Object Detection), StartupIQ (Business Analytics)',
+          usage: 'YOLO, Decision Tree Analysis, Deep Learning, Real-time inference',
           level: 'Intermediate'
         }
       },

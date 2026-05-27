@@ -6,6 +6,22 @@ import TiltCard from '@/components/ui/TiltCard';
 
 const projects = [
   {
+    title: 'StartupIQ',
+    subtitle: 'AI & Machine Learning Powered Business Analysis Platform',
+    period: 'May 2026',
+    description:
+      'An intelligent full-stack platform that leverages Machine Learning and LLMs to generate, analyze, and compare business ideas with data-driven strategic insights.',
+    highlights: [
+      'Engineered a Decision Tree-based analysis system for intelligent business idea evaluation and feasibility scoring.',
+      'Integrated Groq AI for real-time strategic recommendations, market insights, and competitive analysis.',
+      'Built a comprehensive dashboard for idea management, side-by-side comparison, and AI-powered chatbot assistance.',
+    ],
+    technologies: ['React', 'FastAPI', 'MongoDB', 'Groq API', 'Decision Tree', 'Vite'],
+    liveLink: 'https://startup-iq-plum.vercel.app/',
+    githubLink: 'https://github.com/Vamshikrishna0372/StartupIQ',
+    gradient: 'from-blue-600 to-indigo-600',
+  },
+  {
     title: 'Nexvigil',
     subtitle: 'AI-Powered Intelligent Surveillance System',
     period: 'Jan 2026 – Present',

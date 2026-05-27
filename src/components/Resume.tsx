@@ -187,6 +187,28 @@ const Resume = ({ isOpen, onClose }: ResumeProps) => {
               <div className="space-y-4">
                 <div>
                   <div className="flex flex-wrap justify-between items-start mb-1">
+                    <h3 className="font-bold text-gray-900">StartupIQ — AI Powered Business Idea Platform</h3>
+                    <span className="text-sm text-gray-600">May 2026</span>
+                  </div>
+                  <div className="text-cyan-600 text-sm mb-2 flex flex-wrap items-center gap-4">
+                    <a href="https://startup-iq-plum.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">
+                      Live Demo <FiExternalLink size={12} />
+                    </a>
+                    <a href="https://github.com/Vamshikrishna0372/StartupIQ" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1 text-gray-600">
+                      GitHub <FiGithub size={12} />
+                    </a>
+                  </div>
+                  <div className="text-xs text-gray-500 mb-2 font-medium">Tech: React | FastAPI | MongoDB | Groq API | Decision Tree</div>
+                  <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+                    <li>Engineered an AI platform that generates and analyzes business ideas using Decision Tree algorithms.</li>
+                    <li>Integrated Groq AI to provide strategic insights, market analysis, and competitive positioning.</li>
+                    <li>Developed feature-rich dashboard for side-by-side idea comparison and activity tracking.</li>
+                    <li>Built using React+Vite for a blazingly fast frontend and FastAPI for high-performance backend processing.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap justify-between items-start mb-1">
                     <h3 className="font-bold text-gray-900">FeedbackPulse — Multi-Tenant SaaS Platform</h3>
                     <span className="text-sm text-gray-600">Dec 2025 – Present</span>
                   </div>
