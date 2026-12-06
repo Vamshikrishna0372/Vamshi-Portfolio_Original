@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { FaLightbulb, FaDraftingCompass, FaTools, FaCode, FaRocket } from 'react-icons/fa';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const steps = [
   {
@@ -46,26 +47,22 @@ const BuildProcess = () => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   return (
-    <section id="build-process" className="py-20 md:py-32 relative overflow-hidden" ref={ref}>
+    <section id="build-process" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
       {/* Background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-primary/5 to-transparent rounded-full" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-radial from-primary/5 to-transparent rounded-full" />
       
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            My Approach
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center mb-14">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Engineering Workflow
           </span>
-          <h2 className="section-title">
-            How I <span className="gradient-text">Build Software</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            How I <span className="text-sky-300">Build Software</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto">
             A systematic approach to creating efficient, scalable, and maintainable solutions.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
         {/* Process Flow - Desktop */}
         <div className="hidden lg:block relative">
@@ -99,7 +96,7 @@ const BuildProcess = () => {
                 
                 {/* Icon Circle */}
                 <motion.div
-                  className="relative z-10 w-20 h-20 rounded-full glass-card flex items-center justify-center cursor-pointer mb-6"
+                  className="relative z-10 w-20 h-20 rounded-full glass-panel border border-white/10 flex items-center justify-center cursor-pointer mb-6"
                   whileHover={{ scale: 1.1 }}
                   animate={{
                     boxShadow: activeStep === index 
@@ -153,14 +150,14 @@ const BuildProcess = () => {
               
               {/* Icon */}
               <motion.div
-                className="relative z-10 w-12 h-12 rounded-full glass-card flex items-center justify-center flex-shrink-0"
+                className="relative z-10 w-12 h-12 rounded-full glass-panel border border-white/10 flex items-center justify-center flex-shrink-0"
                 whileHover={{ scale: 1.1, boxShadow: `0 0 30px ${step.color}50` }}
               >
                 <step.icon className="w-6 h-6" style={{ color: step.color }} />
               </motion.div>
               
               {/* Content */}
-              <div className="flex-1 glass-card p-4 rounded-xl">
+              <div className="flex-1 glass-panel border border-white/10 p-4 rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-xs text-primary font-mono">0{index + 1}</span>
                   <h3 className="font-heading font-bold text-foreground">{step.title}</h3>

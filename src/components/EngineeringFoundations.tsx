@@ -3,6 +3,7 @@ import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { FaWindows, FaLinux, FaUbuntu, FaNetworkWired, FaServer, FaGlobe, FaLock, FaExchangeAlt } from 'react-icons/fa';
 import { SiGnubash } from 'react-icons/si';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const osKnowledge = [
   { name: 'Windows', icon: FaWindows, color: '#00A4EF', description: 'Desktop development, PowerShell scripting' },
@@ -25,33 +26,29 @@ const EngineeringFoundations = () => {
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
 
   return (
-    <section id="foundations" className="py-20 md:py-32 relative" ref={ref}>
+    <section id="foundations" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
       {/* Background accents */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]" />
-      <div className="absolute bottom-1/4 left-0 w-72 h-72 bg-primary/10 rounded-full blur-[100px]" />
+      <div className="pointer-events-none absolute top-1/4 right-0 w-72 h-72 bg-secondary/10 rounded-full blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-1/4 left-0 w-72 h-72 bg-primary/10 rounded-full blur-[100px]" />
       
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center mb-14">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
             Engineering Foundations
           </span>
-          <h2 className="section-title">
-            CS <span className="gradient-text">Core Knowledge</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            CS <span className="text-sky-300">Core Knowledge</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto">
             Strong understanding of system-level fundamentals including Operating Systems and Computer Networks,
             enabling me to build efficient, scalable, and reliable software.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-6">
           {/* Operating Systems */}
           <motion.div
-            className="glass-card p-8 rounded-2xl relative overflow-hidden"
+            className="glass-panel border border-white/10 p-6 sm:p-8 rounded-2xl relative overflow-hidden"
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2 }}
@@ -115,7 +112,7 @@ const EngineeringFoundations = () => {
 
           {/* Computer Networks */}
           <motion.div
-            className="glass-card p-8 rounded-2xl relative overflow-hidden"
+            className="glass-panel border border-white/10 p-6 sm:p-8 rounded-2xl relative overflow-hidden"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3 }}

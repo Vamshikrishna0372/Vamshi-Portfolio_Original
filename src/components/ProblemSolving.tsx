@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { FaQuoteLeft, FaCode, FaLightbulb, FaRocket } from 'react-icons/fa';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const philosophyLines = [
   { text: 'I focus on writing clean, efficient, and maintainable code', icon: FaCode },
@@ -13,11 +14,11 @@ const ProblemSolving = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="philosophy" className="py-20 md:py-32 relative overflow-hidden" ref={ref}>
+    <section id="philosophy" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
       <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full"
         style={{
           background: 'radial-gradient(circle, hsla(var(--primary), 0.1) 0%, transparent 70%)',
         }}
@@ -28,22 +29,18 @@ const ProblemSolving = () => {
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
       
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            Philosophy
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center mb-12">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Engineering Mindset
           </span>
-          <h2 className="section-title">
-            Problem Solving <span className="gradient-text">Mindset</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50">
+            Problem Solving <span className="text-sky-300">Mindset</span>
           </h2>
-        </motion.div>
+        </SpatialReveal>
 
         <motion.div
-          className="max-w-4xl mx-auto glass-card p-8 md:p-12 rounded-2xl relative"
+          className="max-w-4xl mx-auto glass-panel-elevated border border-white/10 p-6 sm:p-10 rounded-2xl relative"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.2 }}
@@ -97,7 +94,7 @@ const ProblemSolving = () => {
         </motion.div>
 
         {/* Additional Mindset Points */}
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
+        <div className="grid md:grid-cols-3 gap-5 mt-10 max-w-4xl mx-auto">
           {[
             { title: 'Think First', desc: 'Understand before implementing' },
             { title: 'Keep It Simple', desc: 'Complexity is the enemy of reliability' },
@@ -105,14 +102,14 @@ const ProblemSolving = () => {
           ].map((item, index) => (
             <motion.div
               key={item.title}
-              className="glass-card p-6 rounded-xl text-center"
+              className="glass-panel border border-white/10 p-6 rounded-xl text-center"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.8 + index * 0.1 }}
               whileHover={{ y: -5 }}
             >
-              <h4 className="font-heading font-bold text-lg gradient-text mb-2">{item.title}</h4>
-              <p className="text-sm text-muted-foreground">{item.desc}</p>
+              <h4 className="font-semibold text-lg text-sky-300 mb-2">{item.title}</h4>
+              <p className="text-sm text-slate-300/90">{item.desc}</p>
             </motion.div>
           ))}
         </div>

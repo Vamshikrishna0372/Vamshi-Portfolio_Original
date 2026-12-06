@@ -1,65 +1,77 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
-import { FaProjectDiagram, FaUsers, FaCode, FaBrain, FaCoffee, FaGithub } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
+import { FaAward, FaBrain, FaCode, FaGithub, FaLayerGroup, FaServer } from 'react-icons/fa';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
+import TiltCard from '@/components/ui/TiltCard';
 
 const stats = [
   {
-    icon: FaProjectDiagram,
-    value: 15,
+    icon: FaLayerGroup,
+    value: 11,
     suffix: '+',
-    label: 'Collaborative Projects',
-    color: '#00F5FF',
-    description: 'Team-based development'
+    label: 'Production & AI Builds',
+    description: 'Full-stack, SaaS & CV systems',
+    accent: 'text-sky-300',
   },
   {
-    icon: FaUsers,
-    value: 3,
-    suffix: '+',
-    label: 'Client Projects',
-    color: '#9D4EDD',
-    description: 'Real-time applications'
+    icon: FaAward,
+    value: 100,
+    suffix: '/100',
+    label: 'NPTEL Java Score',
+    description: 'Top 1% National Rank (IIT-KGP)',
+    accent: 'text-amber-300',
   },
   {
-    icon: FaCode,
+    icon: FaServer,
     value: 50,
     suffix: '+',
-    label: 'API Endpoints Managed',
-    color: '#FF6B6B',
-    description: 'RESTful & FastAPI'
+    label: 'REST & FastAPI Endpoints',
+    description: 'JWT, OAuth & RBAC protected',
+    accent: 'text-indigo-300',
   },
   {
     icon: FaBrain,
-    value: 95,
-    suffix: '%',
-    label: 'AI Model Accuracy',
-    color: '#4ECDC4',
-    description: 'Nexvigil Object Detection'
+    value: 9,
+    suffix: '+',
+    label: 'Verified Credentials',
+    description: 'NPTEL, AWS, AICTE & Cisco',
+    accent: 'text-emerald-300',
   },
   {
-    icon: FaCoffee,
-    value: 1000,
-    suffix: '+',
-    label: 'Cups of Coffee',
-    color: '#C77DFF',
-    description: 'Fuel for coding'
+    icon: FaCode,
+    value: 4,
+    suffix: '',
+    label: 'Hackathon & Coding Awards',
+    description: 'Top 2, Top 5 & 3rd Place wins',
+    accent: 'text-sky-300',
   },
   {
     icon: FaGithub,
     value: 500,
     suffix: '+',
     label: 'Git Commits',
-    color: '#F39C12',
-    description: 'Version control'
+    description: 'Clean branching & CI workflows',
+    accent: 'text-slate-200',
   },
 ];
 
-const AnimatedNumber = ({ value, suffix, isInView, duration = 2000 }: { value: number; suffix: string; isInView: boolean; duration?: number }) => {
+const AnimatedNumber = ({
+  value,
+  suffix,
+  isInView,
+  duration = 1400,
+}: {
+  value: number;
+  suffix: string;
+  isInView: boolean;
+  duration?: number;
+}) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (!isInView) return;
 
-    const steps = 60;
+    const steps = 45;
     const increment = value / steps;
     let current = 0;
 
@@ -78,96 +90,47 @@ const AnimatedNumber = ({ value, suffix, isInView, duration = 2000 }: { value: n
 
   return (
     <span>
-      {count.toLocaleString()}{suffix}
+      {count.toLocaleString()}
+      {suffix}
     </span>
   );
 };
 
 const LiveStats = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="stats" className="py-20 md:py-32 relative" ref={ref}>
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/50 to-background" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[150px]" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[150px]" />
-
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            By The Numbers
+    <section id="stats" className="scroll-mt-20 py-16 md:py-24 relative overflow-x-clip" ref={ref}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center max-w-2xl mx-auto mb-12">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Engineering Telemetry
           </span>
-          <h2 className="section-title">
-            Live <span className="gradient-text">Statistics</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Verified <span className="text-sky-300">Output Metrics</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A snapshot of my journey so far in numbers.
+          <p className="text-sm sm:text-base text-slate-300/90">
+            Measured delivery across production web apps, competitive hackathons, and cloud certifications.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              className="relative group"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: index * 0.1 }}
-            >
-              <motion.div
-                className="glass-card p-6 md:p-8 rounded-2xl text-center h-full relative overflow-hidden"
-                whileHover={{ scale: 1.02, y: -5 }}
-                transition={{ duration: 0.3 }}
-              >
-                {/* Glow Effect */}
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: `radial-gradient(circle at center, ${stat.color}15 0%, transparent 70%)`
-                  }}
-                />
-
-                {/* Icon */}
-                <motion.div
-                  className="w-14 h-14 mx-auto mb-4 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: `${stat.color}20` }}
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <stat.icon className="w-7 h-7" style={{ color: stat.color }} />
-                </motion.div>
-
-                {/* Number */}
-                <motion.div
-                  className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-2"
-                  style={{
-                    background: `linear-gradient(135deg, ${stat.color}, hsl(var(--foreground)))`,
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                  animate={{
-                    textShadow: [
-                      `0 0 20px ${stat.color}00`,
-                      `0 0 40px ${stat.color}40`,
-                      `0 0 20px ${stat.color}00`,
-                    ]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
+            <SpatialReveal key={stat.label} delay={index * 0.05}>
+              <TiltCard className="glass-panel rounded-2xl p-6 border border-white/10 h-full text-center flex flex-col items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center mb-4 text-sky-300">
+                  <stat.icon className="w-5 h-5" />
+                </div>
+                <div className={`font-mono font-bold text-3xl sm:text-4xl mb-1.5 ${stat.accent}`}>
                   <AnimatedNumber value={stat.value} suffix={stat.suffix} isInView={isInView} />
-                </motion.div>
-
-                {/* Label */}
-                <p className="font-medium text-foreground mb-1">{stat.label}</p>
-                <p className="text-xs text-muted-foreground">{stat.description}</p>
-              </motion.div>
-            </motion.div>
+                </div>
+                <p className="text-sm sm:text-base font-semibold text-slate-100 mb-1">
+                  {stat.label}
+                </p>
+                <p className="font-mono text-xs text-slate-400">{stat.description}</p>
+              </TiltCard>
+            </SpatialReveal>
           ))}
         </div>
       </div>

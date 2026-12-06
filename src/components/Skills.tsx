@@ -1,498 +1,242 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  FaJava, FaPython, FaHtml5, FaCss3Alt, FaJs, FaReact,
-  FaNodeJs, FaDatabase, FaGitAlt, FaGithub, FaAws, FaChevronDown,
-  FaBrain, FaRobot, FaChartLine, FaNetworkWired, FaBug, FaClipboardCheck
-} from 'react-icons/fa';
-import { SiMongodb, SiExpress, SiSelenium, SiOpenai, SiScikitlearn, SiJira } from 'react-icons/si';
-import { TbPrompt, TbTestPipe } from 'react-icons/tb';
-import { VscDebugAlt } from 'react-icons/vsc';
-import { MdOutlineSpeed } from 'react-icons/md';
+  FiCloud,
+  FiCode,
+  FiCpu,
+  FiLayout,
+  FiServer,
+} from 'react-icons/fi';
+import TiltCard from '@/components/ui/TiltCard';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
-const skillCategories = [
+type SkillDomain =
+  | 'All Domains'
+  | 'Backend & Systems'
+  | 'Frontend & UI'
+  | 'Databases & Cloud'
+  | 'AI & Computer Vision';
+
+interface SkillEntry {
+  name: string;
+  context: string;
+}
+
+interface SkillModule {
+  id: string;
+  title: string;
+  domain: Exclude<SkillDomain, 'All Domains'>;
+  secondaryDomains?: Exclude<SkillDomain, 'All Domains'>[];
+  icon: React.ComponentType<{ className?: string }>;
+  tag: string;
+  skills: SkillEntry[];
+}
+
+const domainTabs: SkillDomain[] = [
+  'All Domains',
+  'Backend & Systems',
+  'Frontend & UI',
+  'Databases & Cloud',
+  'AI & Computer Vision',
+];
+
+const skillModules: SkillModule[] = [
   {
-    title: 'Programming Languages',
+    id: 'languages',
+    title: 'Languages',
+    domain: 'Backend & Systems',
+    secondaryDomains: ['Frontend & UI', 'AI & Computer Vision'],
+    icon: FiCode,
+    tag: 'CORE SYNTAX',
     skills: [
-      {
-        name: 'Java',
-        icon: FaJava,
-        color: '#ED8B00',
-        depth: {
-          projects: 'Elite + Top 1% (100/100) - NPTEL, IIT Kharagpur',
-          usage: 'Advanced OOP, Data Structures, Multithreading, Exception Handling',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'Python',
-        icon: FaPython,
-        color: '#3776AB',
-        depth: {
-          projects: 'ML projects, automation scripts',
-          usage: 'Data analysis, machine learning, AI development',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'JavaScript',
-        icon: FaJs,
-        color: '#F7DF1E',
-        depth: {
-          projects: '15+ projects',
-          usage: 'ES6+, async/await, DOM manipulation',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'SQL',
-        icon: FaDatabase,
-        color: '#00758F',
-        depth: {
-          projects: 'IBM certified',
-          usage: 'Complex queries, joins, optimization',
-          level: 'Intermediate'
-        }
-      },
+      { name: 'Java', context: 'NPTEL Top 1% 100/100' },
+      { name: 'TypeScript', context: 'Strict Type-Safe SPAs' },
+      { name: 'JavaScript (ES6+)', context: 'Async & Full-Stack' },
+      { name: 'Python', context: 'FastAPI & ML Pipelines' },
+      { name: 'SQL', context: 'Relational Queries & Joins' },
+      { name: 'C++', context: 'DSA & Problem Solving' },
     ],
   },
   {
-    title: 'AI / ML / Data',
+    id: 'backend-apis',
+    title: 'Backend & APIs',
+    domain: 'Backend & Systems',
+    icon: FiServer,
+    tag: 'SERVICES & AUTH',
     skills: [
-      {
-        name: 'Machine Learning',
-        icon: FaBrain,
-        color: '#FF6B6B',
-        depth: {
-          projects: 'Nexvigil (AI Object Detection), StartupIQ (Business Analytics)',
-          usage: 'YOLO, Decision Tree Analysis, Deep Learning, Real-time inference',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Data Analysis',
-        icon: FaChartLine,
-        color: '#4ECDC4',
-        depth: {
-          projects: 'Multiple analytics projects',
-          usage: 'Preprocessing, visualization, correlation analysis',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'LLMs',
-        icon: SiOpenai,
-        color: '#00A67E',
-        depth: {
-          projects: 'AI-driven solutions',
-          usage: 'GPT models, fine-tuning, API integration',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Prompt Engineering',
-        icon: TbPrompt,
-        color: '#9B59B6',
-        depth: {
-          projects: 'AI automation workflows',
-          usage: 'Crafting effective prompts, chain-of-thought',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'Agentic AI',
-        icon: FaRobot,
-        color: '#3498DB',
-        depth: {
-          projects: 'AI workflow automation',
-          usage: 'Agent design, multi-step reasoning, tool use',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Scikit-learn',
-        icon: SiScikitlearn,
-        color: '#F7931E',
-        depth: {
-          projects: 'ML classifier projects',
-          usage: 'Model training, evaluation, pipelines',
-          level: 'Intermediate'
-        }
-      },
+      { name: 'Spring Boot', context: 'Enterprise Java APIs' },
+      { name: 'Node.js', context: 'Event-Driven Services' },
+      { name: 'Express.js', context: 'REST Middleware' },
+      { name: 'FastAPI', context: 'Async Python & Pydantic' },
+      { name: 'RESTful APIs', context: 'Resource & Schema Design' },
+      { name: 'JWT & Google OAuth', context: 'Stateless Auth Flows' },
+      { name: 'RBAC', context: 'Multi-Tier Permissions' },
     ],
   },
   {
-    title: 'Data Analytics',
+    id: 'frontend-ui',
+    title: 'Frontend & Spatial UI',
+    domain: 'Frontend & UI',
+    icon: FiLayout,
+    tag: 'INTERFACE & 3D',
     skills: [
-      {
-        name: 'Power BI',
-        icon: FaChartLine,
-        color: '#F2C811',
-        depth: {
-          projects: 'Dashboard Development',
-          usage: 'Interactive dashboards, visual reports',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Tableau',
-        icon: FaChartLine,
-        color: '#E97627',
-        depth: {
-          projects: 'Data Visualization',
-          usage: 'Business intelligence, visual analytics',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Matplotlib',
-        icon: FaChartLine,
-        color: '#11557C',
-        depth: {
-          projects: 'Python Data Vis',
-          usage: 'Plotting, charts, exploratory data analysis',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'Pandas',
-        icon: FaChartLine,
-        color: '#150458',
-        depth: {
-          projects: 'Data Manipulation',
-          usage: 'Data cleaning, structuring, analysis',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'NumPy',
-        icon: FaChartLine,
-        color: '#013243',
-        depth: {
-          projects: 'Numerical Computing',
-          usage: 'Arrays, matrices, scientific computing',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'Data Cleaning',
-        icon: FaClipboardCheck,
-        color: '#10B981',
-        depth: {
-          projects: 'Preprocessing Pipelines',
-          usage: 'Outlier detection, missing values, normalization',
-          level: 'Advanced'
-        }
-      },
+      { name: 'React.js', context: 'Hooks & Concurrent UI' },
+      { name: 'Next.js 14', context: 'App Router & Portals' },
+      { name: 'Tailwind CSS', context: 'Design Token Systems' },
+      { name: 'Framer Motion', context: '60fps Spatial Motion' },
+      { name: 'HTML5 / CSS3', context: 'Semantic & Accessible' },
+      { name: 'Responsive Design', context: '375px Mobile-First' },
     ],
   },
   {
-    title: 'Web & Backend',
+    id: 'databases-cloud',
+    title: 'Databases, Payments & Cloud',
+    domain: 'Databases & Cloud',
+    icon: FiCloud,
+    tag: 'DATA & OPS',
     skills: [
-      {
-        name: 'React.js',
-        icon: FaReact,
-        color: '#61DAFB',
-        depth: {
-          projects: 'MERN stack applications',
-          usage: 'Hooks, state management, performance optimization',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'Node.js',
-        icon: FaNodeJs,
-        color: '#339933',
-        depth: {
-          projects: 'Scalable backend services',
-          usage: 'REST APIs, middleware, authentication',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Express.js',
-        icon: SiExpress,
-        color: '#FFFFFF',
-        depth: {
-          projects: 'MERN stack applications',
-          usage: 'Routing, middleware, API development',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'HTML5',
-        icon: FaHtml5,
-        color: '#E34F26',
-        depth: {
-          projects: 'Modern web development',
-          usage: 'Semantic markup, accessibility',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'CSS3',
-        icon: FaCss3Alt,
-        color: '#1572B6',
-        depth: {
-          projects: 'Responsive designs, animations',
-          usage: 'Flexbox, Grid, Tailwind CSS',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'REST APIs',
-        icon: FaNetworkWired,
-        color: '#00D4AA',
-        depth: {
-          projects: 'Multiple API integrations',
-          usage: 'Design, consumption, authentication',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'FastAPI',
-        icon: FaPython,
-        color: '#009688',
-        depth: {
-          projects: 'Multi-Tenant SaaS',
-          usage: 'Async endpoints, Pydantic, performance',
-          level: 'Advanced'
-        }
-      }
+      { name: 'MongoDB', context: 'Compound Indexing' },
+      { name: 'MySQL', context: 'Normalized Schemas' },
+      { name: 'AWS Cloud Essentials', context: 'IAM, EC2 & S3 Basics' },
+      { name: 'Razorpay API', context: 'Verified Checkout' },
+      { name: 'Vercel / Render', context: 'Cloud Deployments' },
+      { name: 'Git & GitHub', context: 'Branching & Reviews' },
+      { name: 'Postman', context: 'API Contract Testing' },
+      { name: 'Unit Testing', context: 'Regression Verification' },
     ],
   },
   {
-    title: 'Databases & Tools',
+    id: 'ai-cv',
+    title: 'AI & Computer Vision',
+    domain: 'AI & Computer Vision',
+    icon: FiCpu,
+    tag: 'VISION & LLMS',
     skills: [
-      {
-        name: 'MongoDB',
-        icon: SiMongodb,
-        color: '#47A248',
-        depth: {
-          projects: 'Relational & NoSQL design',
-          usage: 'Schema design, aggregation, indexing',
-          level: 'Intermediate'
-        }
-      },
-      {
-        name: 'Git',
-        icon: FaGitAlt,
-        color: '#F05032',
-        depth: {
-          projects: '500+ commits',
-          usage: 'Branching, merging, rebasing',
-          level: 'Advanced'
-        }
-      },
-      {
-        name: 'GitHub',
-        icon: FaGithub,
-        color: '#FFFFFF',
-        depth: {
-          projects: '20+ repositories',
-          usage: 'CI/CD, Actions, collaboration',
-          level: 'Advanced'
-        }
-      },
+      { name: 'YOLOv8', context: 'Real-Time Detection' },
+      { name: 'OpenCV', context: 'CCTV Stream Analysis' },
+      { name: 'ResNet50 / Grad-CAM', context: 'Explainable Diagnostics' },
+      { name: 'LLM Orchestration', context: 'Gemini & Groq Failover' },
+      { name: 'Scikit-learn', context: 'Decision Trees & ML' },
+      { name: 'Pandas & NumPy', context: 'Feature Pipelines' },
+      { name: 'Prompt Engineering', context: 'Structured Chaining' },
     ],
   },
 ];
 
-interface SkillDepth {
-  projects: string;
-  usage: string;
-  level: string;
-}
-
-interface Skill {
-  name: string;
-  icon: React.ElementType;
-  color: string;
-  depth: SkillDepth;
-}
-
 const Skills = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [expandedSkill, setExpandedSkill] = useState<string | null>(null);
+  const [activeDomain, setActiveDomain] = useState<SkillDomain>('All Domains');
 
-  const toggleSkill = (skillName: string) => {
-    setExpandedSkill(expandedSkill === skillName ? null : skillName);
-  };
+  const visibleModules =
+    activeDomain === 'All Domains'
+      ? skillModules
+      : skillModules.filter(
+          (m) => m.domain === activeDomain || m.secondaryDomains?.includes(activeDomain)
+        );
 
   return (
-    <section id="skills" className="py-20 md:py-32 relative" ref={ref}>
-      {/* Background accent */}
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-secondary/10 rounded-full blur-[100px] -translate-y-1/2" />
+    <section id="skills" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -left-20 w-72 h-72 rounded-full bg-sky-400/10 blur-[120px] -translate-y-1/2"
+      />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            Technical Skills
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Technical Matrix
           </span>
-          <h2 className="section-title">
-            My <span className="gradient-text">Tech Stack</span>
+          <h2 className="text-[clamp(1.85rem,4vw,3rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Engineering <span className="text-sky-300">Skills &amp; Stack</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Technologies and tools I work with to bring ideas to life.
-            <span className="text-primary"> Click any skill to see depth!</span>
+          <p className="text-sm sm:text-base text-slate-300/90">
+            Production tooling across backend systems, spatial frontend interfaces, cloud data stores, and applied AI.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillCategories.map((category, catIndex) => (
-            <motion.div
-              key={category.title}
-              className="glass-card p-6 md:p-8 rounded-xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: catIndex * 0.1 }}
-            >
-              <h3 className="font-heading font-semibold text-xl text-foreground mb-6 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                {category.title}
-              </h3>
-
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill: Skill, skillIndex) => (
-                  <motion.div
-                    key={skill.name}
-                    className="group relative"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: catIndex * 0.1 + skillIndex * 0.05 }}
-                  >
-                    <motion.div
-                      className={`flex items-center gap-2 px-4 py-3 rounded-lg bg-muted/50 border cursor-pointer transition-all duration-300 ${expandedSkill === skill.name
-                        ? 'border-primary shadow-[0_0_20px_rgba(0,245,255,0.3)]'
-                        : 'border-border hover:border-primary/50 hover:shadow-[0_0_20px_rgba(0,245,255,0.15)]'
-                        }`}
-                      onClick={() => toggleSkill(skill.name)}
-                      whileHover={{ y: -3 }}
-                    >
-                      <skill.icon
-                        className="w-5 h-5 transition-transform group-hover:scale-110"
-                        style={{ color: skill.color }}
-                      />
-                      <span className="text-sm font-medium text-foreground">{skill.name}</span>
-                      <motion.div
-                        animate={{ rotate: expandedSkill === skill.name ? 180 : 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <FaChevronDown className="w-3 h-3 text-muted-foreground" />
-                      </motion.div>
-                    </motion.div>
-
-
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Category-level Inline Details */}
-              <AnimatePresence>
-                {category.skills.some(s => s.name === expandedSkill) && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                    animate={{ opacity: 1, height: 'auto', marginTop: 20 }}
-                    exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    {(() => {
-                      const skill = category.skills.find(s => s.name === expandedSkill);
-                      if (!skill) return null;
-                      return (
-                        <div className="mt-2 text-left bg-zinc-950/50 backdrop-blur-md p-5 rounded-xl border border-primary/20 shadow-inner">
-                          <div className="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
-                            <div className="p-2 rounded-lg bg-white/5">
-                              <skill.icon className="w-6 h-6" style={{ color: skill.color }} />
-                            </div>
-                            <div>
-                              <h4 className="font-bold text-lg leading-none mb-1">{skill.name}</h4>
-                              <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold border ${skill.depth.level === 'Advanced'
-                                ? 'bg-green-500/10 text-green-400 border-green-500/20'
-                                : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                                }`}>
-                                {skill.depth.level}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="space-y-1">
-                              <p className="text-[10px] font-bold text-primary uppercase tracking-wider">Experience</p>
-                              <p className="text-sm text-zinc-300 leading-relaxed">{skill.depth.projects}</p>
-                            </div>
-                            <div className="space-y-1">
-                              <p className="text-[10px] font-bold text-primary uppercase tracking-wider">Usage</p>
-                              <p className="text-sm text-zinc-300 leading-relaxed">{skill.depth.usage}</p>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })()}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+        {/* Domain Filter Tabs */}
+        <div className="relative z-20 mb-10">
+          <div
+            role="tablist"
+            aria-label="Filter skills by engineering domain"
+            className="flex items-center md:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 snap-x"
+          >
+            {domainTabs.map((tab) => {
+              const isActive = activeDomain === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveDomain(tab)}
+                  className={`relative inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl whitespace-nowrap snap-start text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    isActive
+                      ? 'text-slate-50'
+                      : 'text-slate-400 hover:text-slate-200 glass-panel border border-white/10'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-domain-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-sky-400/20 to-indigo-500/20 border border-sky-400/40 shadow-[0_0_20px_rgba(56,189,248,0.18)]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Skill Animation */}
-        <motion.div
-          className="mt-16 flex justify-center"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="relative">
-            {/* Center circle */}
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center animate-pulse-glow">
-              <span className="text-primary-foreground font-heading font-bold text-xl">MERN</span>
-            </div>
-
-            {/* Orbiting icons */}
-            {[FaReact, SiMongodb, FaNodeJs, SiExpress].map((Icon, i) => (
-              <motion.div
-                key={i}
-                className="absolute top-1/2 left-1/2 w-10 h-10 rounded-full glass-card flex items-center justify-center"
-                style={{
-                  transformOrigin: 'center',
-                }}
-                animate={{
-                  rotate: [0, 360],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: 'linear',
-                  delay: i * 5,
-                }}
-              >
+        {/* Modules Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <AnimatePresence mode="popLayout">
+            {visibleModules.map((mod) => {
+              const Icon = mod.icon;
+              return (
                 <motion.div
-                  animate={{
-                    rotate: [0, -360],
-                  }}
-                  transition={{
-                    duration: 20,
-                    repeat: Infinity,
-                    ease: 'linear',
-                    delay: i * 5,
-                  }}
-                  style={{
-                    transform: `translateX(${60 + i * 10}px)`,
-                  }}
+                  key={mod.id}
+                  layout
+                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className={visibleModules.length === 5 && mod.id === 'ai-cv' ? 'md:col-span-2' : ''}
                 >
-                  <Icon className="w-5 h-5 text-primary" />
+                  <TiltCard className="glass-panel-elevated rounded-2xl p-6 border border-white/10 h-full">
+                    <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-50">{mod.title}</h3>
+                      </div>
+                      <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.04] text-sky-300 shrink-0">
+                        {mod.tag}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {mod.skills.map((skill) => (
+                        <div
+                          key={skill.name}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#060913]/75 px-3.5 py-2.5 hover:border-sky-400/35 transition-colors"
+                        >
+                          <span className="text-sm font-medium text-slate-100 truncate">
+                            {skill.name}
+                          </span>
+                          <span className="font-mono text-[11px] text-sky-300/90 shrink-0 text-right">
+                            {skill.context}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </TiltCard>
                 </motion.div>
-              </motion.div>
-            ))}
-          </div>
+              );
+            })}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

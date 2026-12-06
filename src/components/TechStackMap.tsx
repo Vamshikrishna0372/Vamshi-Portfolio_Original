@@ -1,7 +1,8 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { FaReact, FaNodeJs, FaDatabase, FaAws, FaLinux, FaNetworkWired, FaServer } from 'react-icons/fa';
+import { FaReact, FaNodeJs, FaDatabase, FaAws, FaLinux, FaNetworkWired } from 'react-icons/fa';
 import { SiMongodb, SiExpress, SiJavascript, SiTypescript } from 'react-icons/si';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const techNodes = [
   // Frontend
@@ -47,39 +48,35 @@ const TechStackMap = () => {
   const getNodeById = (id: string) => techNodes.find(n => n.id === id);
 
   return (
-    <section id="tech-map" className="py-20 md:py-32 relative" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent" />
+    <section id="tech-map" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent" />
       
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            Visual Overview
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center mb-12">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Architecture Graph
           </span>
-          <h2 className="section-title">
-            Tech Stack <span className="gradient-text">Visual Map</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Tech Stack <span className="text-sky-300">Visual Map</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto">
             A visual representation of how my technologies connect and work together.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
         {/* Category Legend */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
           {categories.map((category) => (
             <motion.button
               key={category}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                 hoveredCategory === category 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'glass-card text-muted-foreground hover:text-foreground'
+                  ? 'bg-sky-400/20 border border-sky-400/40 text-sky-200' 
+                  : 'glass-panel border border-white/10 text-slate-300 hover:text-slate-100'
               }`}
               onClick={() => setHoveredCategory(hoveredCategory === category ? null : category)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
             >
               {category}
             </motion.button>
@@ -88,7 +85,7 @@ const TechStackMap = () => {
 
         {/* Visual Map */}
         <motion.div
-          className="relative h-[400px] md:h-[500px] glass-card rounded-2xl overflow-hidden"
+          className="relative h-[400px] md:h-[500px] glass-panel border border-white/10 rounded-2xl overflow-hidden"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.3 }}

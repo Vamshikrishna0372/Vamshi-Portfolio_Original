@@ -1,313 +1,206 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiInstagram, FiDownload, FiArrowDown, FiTerminal } from 'react-icons/fi';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  FiArrowRight,
+  FiFileText,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from 'react-icons/fi';
 import profileImage from '@/components/images/Vamshi.png';
-import resumePDF from './resume/Resume.pdf';
-
-const titles = [
-  'AI & Full Stack Developer',
-  'MERN Stack Expert',
-  'FastAPI & AI Integration',
-  'Prompt Engineer',
-];
+import TiltCard from '@/components/ui/TiltCard';
+import { FloatingLayer3D } from '@/components/ui/SpatialMotion';
 
 const Hero = () => {
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const currentTitle = titles[titleIndex];
-    const typeSpeed = isDeleting ? 50 : 100;
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayText.length < currentTitle.length) {
-          setDisplayText(currentTitle.slice(0, displayText.length + 1));
-        } else {
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        if (displayText.length > 0) {
-          setDisplayText(displayText.slice(0, -1));
-        } else {
-          setIsDeleting(false);
-          setTitleIndex((prev) => (prev + 1) % titles.length);
-        }
-      }
-    }, typeSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, titleIndex]);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
+  const reveal = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-      {/* Background Grid */}
-      <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-30" />
+    <section
+      id="hero"
+      className="scroll-mt-16 relative min-h-[calc(100vh-3.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center py-12 sm:py-16 lg:py-20 overflow-x-clip"
+    >
+      {/* Subtle Ambient Background Accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sky-400/10 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-indigo-500/10 blur-[120px]"
+      />
 
-      {/* Gradient Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
-
-      <motion.div
-        className="relative z-10 max-w-7xl mx-auto px-4"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Two Column Layout: Text Left, Image Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
-
-          {/* Left Column - Text Content */}
-          <motion.div variants={itemVariants} className="text-center lg:text-left order-2 lg:order-1">
-            {/* Greeting */}
-            <motion.div variants={itemVariants} className="mb-4">
-              <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary flex items-center gap-2 w-fit mx-auto lg:mx-0">
-                <FiTerminal className="w-4 h-4 animate-pulse" />
-                Welcome to my portfolio
-              </span>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Narrative, Metrics & CTAs */}
+          <div className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left">
+            <motion.div {...reveal(0.05)} className="mb-5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>Open to SWE Internships &amp; Full-Stack Roles • Hyderabad, IN</span>
+              </div>
             </motion.div>
 
-            {/* Name */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold mb-6"
-            >
-              Hi, I'm{' '}
-              <span className="gradient-text">Nagula Vamshikrishna</span>
-            </motion.h1>
-
-            {/* Typing Animation */}
-            <motion.div variants={itemVariants} className="h-12 md:h-16 mb-8">
-              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading text-muted-foreground">
-                <span className="neon-text">{displayText}</span>
-                <span className="typing-cursor text-primary">|</span>
-              </h2>
+            <motion.div {...reveal(0.12)}>
+              <h1 className="text-[clamp(2.25rem,5.2vw,4.25rem)] font-bold tracking-[-0.03em] leading-[1.08] text-slate-50 text-balance mb-4">
+                Nagula{' '}
+                <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+                  Vamshikrishna
+                </span>
+              </h1>
             </motion.div>
 
-            {/* Description */}
-            <motion.p
-              variants={itemVariants}
-              className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed"
-            >
-              Building scalable, production-ready web applications using the MERN stack and Python-based backend systems. Passionate about integrating AI capabilities into modern web applications to create intelligent, user-centric digital solutions.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
-              <motion.a
-                href="#projects"
-                className="btn-gradient flex items-center justify-center gap-2"
-                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 245, 255, 0.4)' }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <span className="relative z-10">View Projects</span>
-              </motion.a>
-              <motion.a
-                href={resumePDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Nagula_Vamshikrishna_Resume.pdf"
-                className="btn-outline-neon flex items-center justify-center gap-2"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <FiDownload />
-                Download Resume
-              </motion.a>
+            <motion.div {...reveal(0.18)}>
+              <p className="font-mono text-[clamp(0.78rem,1.35vw,0.98rem)] text-sky-300/90 tracking-tight mb-5">
+                Full-Stack Software Engineer • Java • Spring Boot • React • TypeScript • FastAPI
+              </p>
             </motion.div>
 
-            {/* Social Links */}
-            <motion.div variants={itemVariants} className="flex justify-center lg:justify-start gap-6">
-              <motion.a
-                href="https://github.com/Vamshikrishna0372"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 glass-card rounded-full text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1, y: -5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FiGithub size={24} />
-              </motion.a>
-              <motion.a
-                href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 glass-card rounded-full text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1, y: -5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FiLinkedin size={24} />
-              </motion.a>
-              <motion.a
-                href="https://www.instagram.com/mr_vamshi__x9/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 glass-card rounded-full text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1, y: -5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FiInstagram size={24} />
-              </motion.a>
+            <motion.div {...reveal(0.24)}>
+              <p className="text-[clamp(0.95rem,1.4vw,1.125rem)] text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                Architecting production-ready full-stack platforms, multi-tenant AI systems, and
+                real-time computer vision pipelines—from database schema to cloud deployment.
+              </p>
             </motion.div>
-          </motion.div>
 
-          {/* Right Column - Profile Picture */}
-          <motion.div
-            variants={itemVariants}
-            className="flex justify-center lg:justify-end order-1 lg:order-2"
-          >
-            <motion.div
-              className="relative group"
-              animate={{
-                y: [0, -15, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              {/* Animated gradient border */}
-              <motion.div
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-primary via-secondary to-accent opacity-75 blur-md"
-                animate={{
-                  scale: [1, 1.1, 1],
-                  rotate: [0, 180, 360],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              />
+            {/* Primary & Secondary Actions */}
+            <motion.div {...reveal(0.3)}>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-8">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold text-sm sm:text-base shadow-[0_12px_32px_-8px_rgba(56,189,248,0.45)] hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <span>Explore Projects</span>
+                  <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
 
-              {/* Outer glow ring */}
-              <motion.div
-                className="absolute -inset-2 rounded-full bg-gradient-to-r from-primary/50 via-secondary/50 to-accent/50 blur-xl"
-                animate={{
-                  opacity: [0.5, 0.8, 0.5],
-                  scale: [1, 1.05, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-
-              {/* Profile image container */}
-              <motion.div
-                className="relative w-40 h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full overflow-hidden border-4 border-background shadow-2xl"
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 0 40px rgba(0, 245, 255, 0.6)"
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {/* Gradient overlay on hover */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
-                />
-
-                {/* Profile Image */}
-                <img
-                  src={profileImage}
-                  alt="Nagula Vamshikrishna"
-                  className="w-full h-full object-cover object-top"
-                />
-
-                {/* Shine effect */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent"
-                  animate={{
-                    x: ['-100%', '100%'],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    repeatDelay: 2,
-                    ease: "easeInOut"
-                  }}
-                />
-              </motion.div>
-
-              {/* Floating particles around profile */}
-              <motion.div
-                className="absolute -top-2 -right-2 w-4 h-4 bg-primary rounded-full"
-                animate={{
-                  scale: [1, 1.5, 1],
-                  opacity: [1, 0.5, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-              <motion.div
-                className="absolute -bottom-2 -left-2 w-3 h-3 bg-secondary rounded-full"
-                animate={{
-                  scale: [1, 1.5, 1],
-                  opacity: [1, 0.5, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.5
-                }}
-              />
-              <motion.div
-                className="absolute top-1/2 -right-4 w-2 h-2 bg-accent rounded-full"
-                animate={{
-                  scale: [1, 1.5, 1],
-                  opacity: [1, 0.5, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1
-                }}
-              />
+                <a
+                  href="#resume"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl glass-panel border border-white/15 text-slate-100 font-semibold text-sm sm:text-base hover:border-sky-400/40 hover:bg-white/[0.06] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <FiFileText className="w-4 h-4 text-sky-300" />
+                  <span>View Resume</span>
+                </a>
+              </div>
             </motion.div>
-          </motion.div>
 
-        </div >
-      </motion.div >
+            {/* Social Icon Strip */}
+            <motion.div {...reveal(0.36)}>
+              <div className="flex items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="https://github.com/Vamshikrishna0372"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl glass-panel border border-white/10 text-slate-300 hover:text-sky-300 hover:border-sky-400/40 hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <FiGithub className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/nagula-vamshikrishna"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl glass-panel border border-white/10 text-slate-300 hover:text-sky-300 hover:border-sky-400/40 hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <FiLinkedin className="w-5 h-5" />
+                </a>
+                <a
+                  href="mailto:nagulavamshi1453@gmail.com"
+                  aria-label="Send email to Nagula Vamshikrishna"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl glass-panel border border-white/10 text-slate-300 hover:text-sky-300 hover:border-sky-400/40 hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <FiMail className="w-5 h-5" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
 
-      {/* Scroll Indicator */}
-      < motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.5 }}
-      >
-        <motion.a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <span className="text-sm">Scroll Down</span>
-          <FiArrowDown size={20} />
-        </motion.a>
-      </motion.div >
-    </section >
+          {/* Right Column: Interactive 3D Spatial Portrait Stage */}
+          <div className="order-1 lg:order-2 lg:col-span-5 perspective-stage">
+            <motion.div {...reveal(0.15)}>
+              <div className="max-w-[260px] sm:max-w-[320px] lg:max-w-[400px] mx-auto w-full pt-4 pb-6 lg:py-0 perspective-stage">
+                <TiltCard className="glass-panel-elevated rounded-3xl p-4 sm:p-5 lg:p-6 relative overflow-visible border border-white/10">
+                  {/* Subtle Architectural Dot Grid */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(rgba(56,189,248,0.12)_1px,transparent_1px)] [background-size:18px_18px]"
+                  />
+
+                  {/* Subtle Rim Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-sky-400/15 via-transparent to-indigo-500/15 opacity-70"
+                  />
+
+                  {/* Inner Glass Bezel & Portrait */}
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#060913]/90 aspect-[4/5]">
+                    <img
+                      src={profileImage}
+                      alt="Nagula Vamshikrishna"
+                      className="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#060913]/85 via-[#060913]/30 to-transparent"
+                    />
+                  </div>
+
+                  {/* Floating Spatial Chip 1: Top-left */}
+                  <FloatingLayer3D
+                    zOffset={28}
+                    className="absolute -top-3 -left-3 sm:-top-4 sm:-left-6 z-30 pointer-events-none"
+                  >
+                    <div className="glass-panel-elevated rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 border border-sky-400/25 shadow-lg">
+                      <span className="font-mono text-[10px] sm:text-xs font-medium text-slate-100 whitespace-nowrap">
+                        🏆 NPTEL Java Top 1% (100/100)
+                      </span>
+                    </div>
+                  </FloatingLayer3D>
+
+                  {/* Floating Spatial Chip 2: Bottom-right */}
+                  <FloatingLayer3D
+                    zOffset={36}
+                    delay={1.2}
+                    className="absolute bottom-14 -right-3 sm:bottom-16 sm:-right-6 z-30 pointer-events-none"
+                  >
+                    <div className="glass-panel-elevated rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 border border-indigo-400/25 shadow-lg">
+                      <span className="font-mono text-[10px] sm:text-xs font-medium text-slate-100 whitespace-nowrap">
+                        🎓 B.Tech CSE • CGPA 8.83/10
+                      </span>
+                    </div>
+                  </FloatingLayer3D>
+
+                  {/* Floating Spatial Chip 3: Bottom-left telemetry bar */}
+                  <FloatingLayer3D
+                    zOffset={20}
+                    delay={0.6}
+                    className="absolute -bottom-3 left-2 right-2 sm:-bottom-4 sm:left-4 sm:right-auto z-30 pointer-events-none"
+                  >
+                    <div className="glass-panel-elevated rounded-xl px-3 py-2 border border-white/15 shadow-lg flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-sky-400 shrink-0" />
+                      <span className="font-mono text-[10px] sm:text-xs text-slate-200 truncate">
+                        11+ Production &amp; AI Builds • MERN / Java / FastAPI
+                      </span>
+                    </div>
+                  </FloatingLayer3D>
+                </TiltCard>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

@@ -1,57 +1,57 @@
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiInstagram, FiMail } from 'react-icons/fi';
+import { FiGithub, FiGlobe, FiLinkedin, FiMail } from 'react-icons/fi';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-border/50">
-      <div className="container mx-auto px-4 md:px-6">
+    <footer className="py-8 border-t border-white/10 glass-panel border-x-0 border-b-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Logo & Copyright */}
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="text-xl font-heading font-bold gradient-text">VK</span>
-            <span className="text-sm">
+          <div className="flex items-center gap-2.5 text-slate-400 text-center md:text-left">
+            <span className="font-mono text-sm font-semibold text-slate-100">
+              Vamshi<span className="text-sky-400">.dev</span>
+            </span>
+            <span className="text-slate-600">•</span>
+            <span className="text-xs sm:text-sm">
               © {currentYear} Nagula Vamshikrishna. All rights reserved.
             </span>
           </div>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            <motion.a
+          <div className="flex items-center gap-2">
+            <a
               href="https://github.com/Vamshikrishna0372"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              whileHover={{ y: -2 }}
+              aria-label="GitHub"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 hover:text-sky-300 hover:border-sky-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <FiGithub className="w-5 h-5" />
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/nagula-vamshikrishna-174b6833a/"
+              <FiGithub className="w-4 h-4" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nagula-vamshikrishna"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              whileHover={{ y: -2 }}
+              aria-label="LinkedIn"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 hover:text-sky-300 hover:border-sky-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <FiLinkedin className="w-5 h-5" />
-            </motion.a>
-            <motion.a
-              href="https://www.instagram.com/mr_vamshi__x9/"
+              <FiLinkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="https://nagulavamshikrishna.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              whileHover={{ y: -2 }}
+              aria-label="Portfolio Website"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 hover:text-sky-300 hover:border-sky-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <FiInstagram className="w-5 h-5" />
-            </motion.a>
-            <motion.a
+              <FiGlobe className="w-4 h-4" />
+            </a>
+            <a
               href="mailto:nagulavamshi1453@gmail.com"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              whileHover={{ y: -2 }}
+              aria-label="Email"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 hover:text-sky-300 hover:border-sky-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <FiMail className="w-5 h-5" />
-            </motion.a>
+              <FiMail className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>

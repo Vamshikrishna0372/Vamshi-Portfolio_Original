@@ -1,135 +1,116 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { FiCalendar, FiExternalLink, FiMapPin, FiChevronRight } from 'react-icons/fi';
+import { FiCalendar, FiCheckCircle, FiExternalLink, FiMapPin } from 'react-icons/fi';
+import TiltCard from '@/components/ui/TiltCard';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const experiences = [
   {
     title: 'Full Stack Developer',
     company: 'Student-Tech-Genesis',
-    type: 'Student Initiative',
-    location: 'Hyderabad',
+    type: 'Engineering Team',
+    location: 'Hyderabad, India',
     period: 'Jan 2025 – Present',
     link: 'https://student-tech-genesis.netlify.app/',
-    description: [
-      'Developed and deployed full-stack web applications using the MERN stack for real-world use cases',
-      'Designed scalable RESTful APIs with JWT authentication and role-based access control',
-      'Built responsive, performance-optimized frontend interfaces using React.js',
-      'Implemented secure backend logic using Node.js and Express.js',
-      'Collaborated in agile-style development lifecycle including planning, development, testing, and deployment',
+    highlights: [
+      'Architected multi-user web platforms using React.js, Node.js, Express.js, and MongoDB for end-to-end workflows.',
+      'Engineered RESTful APIs with JWT authentication and Role-Based Access Control (RBAC) across user tiers.',
+      'Delivered responsive frontend interfaces and modular backend services across unit testing, Git workflows, and cloud deployment.',
     ],
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Agile'],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT & RBAC'],
   },
 ];
 
 const Experience = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section id="experience" className="py-20 md:py-32 relative" ref={ref}>
-      {/* Background accent */}
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+    <section id="experience" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-indigo-500/10 blur-[120px]"
+      />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-            Career Journey
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Career Timeline
           </span>
-          <h2 className="section-title">
-            Work <span className="gradient-text">Experience</span>
+          <h2 className="text-[clamp(1.85rem,4vw,3rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Engineering <span className="text-sky-300">Experience</span>
           </h2>
-        </motion.div>
+          <p className="text-sm sm:text-base text-slate-300/90">
+            Hands-on production delivery across full-stack architecture, security, and cloud workflows.
+          </p>
+        </SpatialReveal>
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-primary/20 md:-translate-x-px" />
-
+        {/* Timeline Rail */}
+        <div className="relative pl-6 sm:pl-8 border-l border-cyan-400/30 space-y-8">
           {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.title + exp.company}
-              className={`relative mb-12 md:mb-16 ${index % 2 === 0 ? 'md:pr-1/2 md:text-right' : 'md:pl-1/2 md:ml-auto'
-                }`}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: index * 0.2 }}
-            >
-              {/* Timeline dot */}
-              <motion.div
-                className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary -translate-x-1/2 top-2"
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ delay: index * 0.2 + 0.2 }}
-                style={{ boxShadow: '0 0 20px rgba(0, 245, 255, 0.5)' }}
+            <SpatialReveal key={exp.title + exp.company} delay={index * 0.1} className="relative">
+              {/* Glowing Node */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-sky-400 ring-4 ring-[#060913] shadow-[0_0_16px_rgba(56,189,248,0.75)]"
               />
 
-              <div className={`ml-8 md:ml-0 ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'}`}>
-                <motion.div
-                  className="glass-card p-6 rounded-xl"
-                  whileHover={{ y: -5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className={`flex flex-col ${index % 2 === 0 ? 'md:items-end' : 'md:items-start'}`}>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                      <FiCalendar className="w-4 h-4" />
+              <TiltCard className="glass-panel-elevated rounded-2xl p-6 sm:p-8 border border-white/10">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                  <div>
+                    <div className="inline-flex items-center gap-2 font-mono text-xs text-sky-300 mb-2">
+                      <FiCalendar className="w-3.5 h-3.5 shrink-0" />
                       <span>{exp.period}</span>
                     </div>
-
-                    <h3 className="text-xl font-heading font-bold text-foreground mb-1">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight">
                       {exp.title}
                     </h3>
-
-                    <div className="flex items-center gap-2 text-primary font-medium mb-1">
-                      <span>{exp.company}</span>
-                      <span className="text-muted-foreground">({exp.type})</span>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-4">
-                      <FiMapPin className="w-3 h-3" />
-                      <span>{exp.location}</span>
-                    </div>
-
-                    <ul className={`space-y-2 mb-4 ${index % 2 === 0 ? 'md:text-right' : ''}`}>
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="text-sm text-muted-foreground flex items-start">
-                          <FiChevronRight className="w-4 h-4 text-primary mr-2 flex-shrink-0 mt-0.5" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className={`flex flex-wrap gap-2 mb-4 ${index % 2 === 0 ? 'md:justify-end' : ''}`}>
-                      {exp.technologies.map((tech) => (
-                        <span key={tech} className="tech-badge">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className={`flex gap-3 ${index % 2 === 0 ? 'md:justify-end' : ''}`}>
-                      <motion.a
-                        href={exp.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-sm text-primary hover:underline"
-                        whileHover={{ x: 3 }}
-                      >
-                        <FiExternalLink className="w-4 h-4" />
-                        Organization
-                      </motion.a>
+                    <div className="flex flex-wrap items-center gap-2 mt-1 text-sm">
+                      <span className="font-semibold text-indigo-300">{exp.company}</span>
+                      <span className="text-slate-500">•</span>
+                      <span className="text-slate-400">{exp.type}</span>
+                      <span className="text-slate-500">•</span>
+                      <span className="inline-flex items-center gap-1 text-slate-400">
+                        <FiMapPin className="w-3.5 h-3.5 text-sky-400" />
+                        {exp.location}
+                      </span>
                     </div>
                   </div>
-                </motion.div>
-              </div>
-            </motion.div>
+
+                  <a
+                    href={exp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl glass-panel border border-white/15 text-sky-300 text-xs sm:text-sm font-semibold hover:border-sky-400/40 hover:bg-sky-400/10 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <FiExternalLink className="w-4 h-4 shrink-0" />
+                    <span>Visit Organization</span>
+                  </a>
+                </div>
+
+                <ul className="space-y-2.5 mb-6">
+                  {exp.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-300/95 leading-relaxed"
+                    >
+                      <FiCheckCircle className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.04] text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </TiltCard>
+            </SpatialReveal>
           ))}
         </div>
-      </div >
-    </section >
+      </div>
+    </section>
   );
 };
 

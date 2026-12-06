@@ -3,6 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { FaWindows, FaLinux, FaGitAlt, FaGithub, FaChrome, FaTerminal } from 'react-icons/fa';
 import { SiPostman, SiUbuntu } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const devTools = [
   { name: 'VS Code', icon: VscCode, color: '#007ACC', category: 'IDE' },
@@ -16,10 +17,10 @@ const devTools = [
 ];
 
 const terminalCommands = [
-  { cmd: '$ whoami', output: 'Vamshi Krishna Nagula' },
-  { cmd: '$ cat role.txt', output: 'AI & Full Stack Developer | MERN & FastAPI' },
-  { cmd: '$ ls skills/', output: 'react/ node/ mongodb/ fastapi/ llms/ machine_learning/' },
-  { cmd: '$ git status', output: 'On branch main - Ready to build intelligent solutions!' },
+  { cmd: '$ whoami', output: 'Nagula Vamshikrishna' },
+  { cmd: '$ cat role.txt', output: 'Full-Stack Software Engineer • Java • Spring Boot • React • TypeScript • FastAPI' },
+  { cmd: '$ ls skills/', output: 'java/ spring-boot/ react/ typescript/ fastapi/ mongodb/ yolov8/' },
+  { cmd: '$ git status', output: 'On branch main - Ready to ship production systems!' },
 ];
 
 const DevEnvironment = () => {
@@ -57,28 +58,24 @@ const DevEnvironment = () => {
   }, [terminalIndex, isInView]);
 
   return (
-    <section id="dev-env" className="py-20 md:py-32 relative" ref={ref}>
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
+    <section id="dev-env" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center mb-14">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
             Workspace
           </span>
-          <h2 className="section-title">
-            Development <span className="gradient-text">Environment</span>
+          <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Development <span className="text-sky-300">Environment</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto">
             The tools and environment I use to bring ideas to life.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-6">
           {/* Dev Tools Grid */}
           <motion.div
-            className="glass-card p-8 rounded-2xl"
+            className="glass-panel border border-white/10 p-6 sm:p-8 rounded-2xl"
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2 }}
@@ -115,7 +112,7 @@ const DevEnvironment = () => {
 
           {/* Terminal */}
           <motion.div
-            className="glass-card rounded-2xl overflow-hidden"
+            className="glass-panel border border-white/10 rounded-2xl overflow-hidden"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3 }}

@@ -3,6 +3,7 @@ import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { SiJira, SiSelenium } from 'react-icons/si';
 import { FaCode, FaClipboardCheck, FaRocket, FaBug, FaSyncAlt } from 'react-icons/fa';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const workflowSteps = [
     {
@@ -61,27 +62,23 @@ const SDLCWorkflow = () => {
     const [activeStep, setActiveStep] = useState<number | null>(null);
 
     return (
-        <section id="sdlc-workflow" className="py-20 md:py-32 relative overflow-hidden" ref={ref}>
+        <section id="sdlc-workflow" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip" ref={ref}>
             {/* Background Elements */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
+            <div className="pointer-events-none absolute top-0 right-0 w-[360px] h-[360px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+            <div className="pointer-events-none absolute bottom-0 left-0 w-[360px] h-[360px] bg-secondary/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
 
-            <div className="container mx-auto px-4 md:px-6 relative z-10">
-                <motion.div
-                    className="text-center mb-16"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                >
-                    <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+                <SpatialReveal className="text-center mb-14">
+                    <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
                         Methodology
                     </span>
-                    <h2 className="section-title">
-                        Agile & <span className="gradient-text">Quality Assurance</span>
+                    <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+                        Agile &amp; <span className="text-sky-300">Quality Assurance</span>
                     </h2>
-                    <p className="text-muted-foreground max-w-2xl mx-auto">
+                    <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto">
                         My simplified SDLC workflow integrating Agile practices with robust manual and automated testing.
                     </p>
-                </motion.div>
+                </SpatialReveal>
 
                 {/* Visual Map Container */}
                 <div className="relative max-w-5xl mx-auto">
@@ -121,9 +118,9 @@ const SDLCWorkflow = () => {
 
                                 {/* Card */}
                                 <div
-                                    className={`h-full glass-card p-4 rounded-xl border transition-all duration-300 ${activeStep === step.id
-                                        ? 'border-primary/50 shadow-[0_0_30px_rgba(0,245,255,0.2)] -translate-y-2'
-                                        : 'border-white/5 hover:border-white/10'
+                                    className={`h-full glass-panel p-4 rounded-xl border transition-all duration-300 ${activeStep === step.id
+                                        ? 'border-sky-400/50 shadow-[0_0_30px_rgba(56,189,248,0.18)] -translate-y-1'
+                                        : 'border-white/10 hover:border-white/20'
                                         }`}
                                 >
                                     <div className="flex flex-col items-center text-center h-full">

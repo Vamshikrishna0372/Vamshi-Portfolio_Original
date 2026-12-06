@@ -2,61 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark Futuristic Design System with Neon Accents */
+/* Executive Obsidian-Slate Spatial Design System */
 @layer base {
   :root {
-    /* Dark base colors */
-    --background: 222 47% 4%;
+    /* Deep obsidian-slate base (#060913) & elevated glass (#0B1120) */
+    --background: 226 52% 5%;
     --foreground: 210 40% 98%;
     
-    /* Card with glassmorphism */
-    --card: 222 47% 8%;
+    /* Card with glassmorphism (#0B1120) */
+    --card: 223 49% 8%;
     --card-foreground: 210 40% 98%;
     
-    --popover: 222 47% 8%;
+    --popover: 223 49% 8%;
     --popover-foreground: 210 40% 98%;
     
-    /* Neon Cyan Primary */
-    --primary: 185 100% 50%;
-    --primary-foreground: 222 47% 4%;
+    /* Subtle Cyan Primary (#38BDF8) */
+    --primary: 199 89% 60%;
+    --primary-foreground: 226 52% 5%;
     
-    /* Electric Violet Secondary */
-    --secondary: 270 95% 60%;
+    /* Indigo Secondary (#6366F1) */
+    --secondary: 239 84% 67%;
     --secondary-foreground: 210 40% 98%;
     
     /* Muted dark tones */
-    --muted: 222 30% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 222 33% 13%;
+    --muted-foreground: 215 20% 68%;
     
-    /* Electric Blue Accent */
-    --accent: 210 100% 55%;
-    --accent-foreground: 210 40% 98%;
+    /* Cyan-Blue Accent */
+    --accent: 199 89% 60%;
+    --accent-foreground: 226 52% 5%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
     
-    --border: 222 30% 18%;
-    --input: 222 30% 15%;
-    --ring: 185 100% 50%;
+    --border: 217 33% 16%;
+    --input: 222 33% 13%;
+    --ring: 199 89% 60%;
     
     --radius: 0.75rem;
     
-    /* Custom neon glow colors */
-    --neon-cyan: 185 100% 50%;
-    --neon-violet: 270 95% 60%;
-    --neon-blue: 210 100% 55%;
-    --neon-pink: 330 100% 60%;
+    /* Ambient rim glow tokens */
+    --neon-cyan: 199 89% 60%;
+    --neon-violet: 239 84% 67%;
+    --neon-blue: 217 91% 60%;
+    --neon-pink: 330 85% 60%;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%) 0%, hsl(270 95% 60%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(270 95% 60%) 0%, hsl(330 100% 60%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 100% 55%) 0%, hsl(185 100% 50%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(222 47% 4%) 0%, hsl(222 47% 8%) 100%);
+    --gradient-primary: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+    --gradient-secondary: linear-gradient(135deg, #6366F1 0%, #38BDF8 100%);
+    --gradient-accent: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    --gradient-dark: linear-gradient(180deg, #060913 0%, #0B1120 100%);
     
     /* Glassmorphism */
-    --glass-bg: rgba(17, 25, 40, 0.75);
+    --glass-bg: rgba(11, 17, 32, 0.68);
     --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 8px 32px 0 rgba(0, 245, 255, 0.1);
+    --glass-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.65);
   }
 }
 
@@ -67,15 +67,24 @@
   
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: #060913;
   }
   
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    @apply text-foreground antialiased;
+    overflow-x: hidden;
+    background-color: #060913;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.09), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 15%, rgba(99, 102, 241, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(56, 189, 248, 0.05), transparent 65%);
+    background-attachment: fixed;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
   }
   
   code, pre {
@@ -106,12 +115,33 @@
 }
 
 @layer components {
+  /* Spatial 3D Glass Panels */
+  .glass-panel {
+    background: rgba(11, 17, 32, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-elevated {
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
   /* Glassmorphism Card */
   .glass-card {
     @apply relative overflow-hidden rounded-xl;
     background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
@@ -260,9 +290,42 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
 }
 
 /* Keyframe animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-gradient {
+    animation: none !important;
+  }
+}
 @keyframes float {
   0%, 100% {
     transform: translateY(0px);

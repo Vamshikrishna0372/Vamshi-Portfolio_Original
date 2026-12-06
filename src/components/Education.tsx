@@ -1,140 +1,103 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { FiBook, FiMapPin, FiCalendar, FiAward, FiCpu, FiBookOpen } from 'react-icons/fi';
+import { FiAward, FiBookOpen, FiCalendar, FiCpu, FiMapPin } from 'react-icons/fi';
+import TiltCard from '@/components/ui/TiltCard';
+import { SpatialReveal } from '@/components/ui/SpatialMotion';
 
 const education = [
   {
     degree: 'B.Tech in Computer Science and Engineering',
     institution: 'Malla Reddy University',
     location: 'Hyderabad',
-    period: '2024 - 2028',
-    grade: 'CGPA: 9.13 / 10',
-    icon: <FiCpu className="w-6 h-6" />,
-    achievements: ['Specialization in AI & ML'],
+    period: '2024 – 2028',
+    badge: 'CGPA: 8.83/10',
+    icon: FiCpu,
+    focus: 'Core Computer Science, Full-Stack Engineering & Applied AI/ML',
   },
   {
-    degree: 'Intermediate',
+    degree: 'Intermediate (MPC)',
     institution: 'Sri Rama Krishna Jr. College',
     location: 'Kamareddy',
     period: '2022 – 2024',
-    grade: 'Percentage: 94.3%',
-    icon: <FiBookOpen className="w-6 h-6" />,
-    achievements: ['Focus on Mathematics, Physics, Chemistry'],
+    badge: '94.3%',
+    icon: FiBookOpen,
+    focus: 'Mathematics, Physics & Chemistry',
   },
   {
-    degree: 'Secondary School (SSC)',
+    degree: 'Secondary School Certificate (SSC)',
     institution: 'Z.P.H.S Domakonda',
-    location: 'Domakonda',
+    location: 'Kamareddy',
     period: '2022',
-    grade: 'GPA: 9.2 / 10',
-    icon: <FiAward className="w-6 h-6" />,
-    achievements: ['Excellence in Mathematics'],
+    badge: 'GPA: 9.2/10',
+    icon: FiAward,
+    focus: 'Foundational Sciences & Mathematics Excellence',
   },
 ];
 
 const Education = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section id="education" className="py-20 md:py-32 relative overflow-hidden" ref={ref}>
-      {/* Background accent */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+    <section id="education" className="scroll-mt-20 py-20 md:py-28 relative overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -left-20 w-72 h-72 rounded-full bg-sky-400/10 blur-[120px]"
+      />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="text-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6 animate-pulse-glow">
-            <FiBook className="inline-block mr-2" />
-            Education Journey
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+        <SpatialReveal className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full glass-panel border border-white/10 font-mono text-xs uppercase tracking-wider text-sky-300 mb-4">
+            Academic Track
           </span>
-          <h2 className="section-title">
-            Academic <span className="gradient-text">Background</span>
+          <h2 className="text-[clamp(1.85rem,4vw,3rem)] font-bold tracking-[-0.025em] text-slate-50 mb-3">
+            Education &amp; <span className="text-sky-300">Credentials</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
-            My educational foundation and academic achievements that have shaped my technical expertise.
+          <p className="text-sm sm:text-base text-slate-300/90">
+            Academic foundation backing systems programming, algorithms, and full-stack software engineering.
           </p>
-        </motion.div>
+        </SpatialReveal>
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Main timeline line - vertical */}
-          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/50 via-secondary/50 to-primary/20 md:-translate-x-1/2" />
+        <div className="relative pl-6 sm:pl-8 border-l border-cyan-400/30 space-y-6">
+          {education.map((edu, index) => {
+            const Icon = edu.icon;
+            return (
+              <SpatialReveal key={edu.institution} delay={index * 0.08} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-indigo-400 ring-4 ring-[#060913] shadow-[0_0_16px_rgba(99,102,241,0.75)]"
+                />
 
-          {education.map((edu, index) => (
-            <motion.div
-              key={edu.institution}
-              className={`relative mb-12 md:mb-16 flex flex-col md:flex-row items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                }`}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: index * 0.2, duration: 0.6 }}
-            >
-              {/* Content Side */}
-              <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-12">
-                <motion.div
-                  className="glass-card p-6 md:p-8 rounded-2xl border border-white/5 hover:border-primary/30 transition-all duration-300 group"
-                  whileHover={{ y: -5, boxShadow: '0 10px 30px -10px rgba(0, 245, 255, 0.1)' }}
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="text-4xl">{edu.icon}</span>
-                    <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
-                      {edu.grade}
+                <TiltCard className="glass-panel rounded-2xl p-6 border border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-50 leading-snug">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-sm font-medium text-indigo-300">{edu.institution}</p>
+                      </div>
                     </div>
+
+                    <span className="inline-flex items-center self-start sm:self-center font-mono text-xs font-semibold px-3 py-1.5 rounded-lg border border-sky-400/30 bg-sky-400/10 text-sky-300 shrink-0">
+                      {edu.badge}
+                    </span>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {edu.degree}
-                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300/90 mb-4">{edu.focus}</p>
 
-                  <p className="text-lg text-secondary font-medium mb-4">{edu.institution}</p>
-
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-6">
-                    <span className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-md">
-                      <FiCalendar className="w-4 h-4 text-primary" />
+                  <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400 pt-3 border-t border-white/10">
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiCalendar className="w-3.5 h-3.5 text-sky-400" />
                       {edu.period}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-md">
-                      <FiMapPin className="w-4 h-4 text-secondary" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiMapPin className="w-3.5 h-3.5 text-indigo-400" />
                       {edu.location}
                     </span>
                   </div>
-
-                  {/* Achievements List */}
-                  {edu.achievements && (
-                    <div className="border-t border-white/10 pt-4 mt-2">
-                      <ul className="space-y-2">
-                        {edu.achievements.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <FiAward className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </motion.div>
-              </div>
-
-              {/* Timeline Dot Center */}
-              <div className="absolute left-[20px] md:left-1/2 -translate-x-1/2 flex items-center justify-center">
-                <motion.div
-                  className="w-4 h-4 rounded-full bg-background border-4 border-primary z-20"
-                  whileInView={{ scale: [1, 1.5, 1], borderColor: ["#00F5FF", "#A855F7", "#00F5FF"] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <div className="absolute w-8 h-8 bg-primary/20 rounded-full animate-ping opacity-75 md:block hidden"></div>
-              </div>
-
-              {/* Empty side for layout balance */}
-              <div className="hidden md:block w-1/2" />
-            </motion.div>
-          ))}
+                </TiltCard>
+              </SpatialReveal>
+            );
+          })}
         </div>
       </div>
     </section>
