@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import ParticleCanvas from '@/components/ParticleCanvas';
+import CustomCursor from '@/components/ui/CustomCursor';
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar';
 import BackToTop from '@/components/ui/BackToTop';
 import Navbar from '@/components/Navbar';
@@ -72,9 +74,14 @@ const Index = () => {
 
   return (
     <div className="relative min-h-screen overflow-x-clip pb-24 md:pb-0">
+      {/* Particle Background */}
+      <ParticleCanvas />
+
       {/* Navigation */}
       <Navbar />
       <ScrollProgressBar />
+      {/* Visual Effects */}
+      <CustomCursor />
       <BackToTop />
 
       {/* Main Content */}

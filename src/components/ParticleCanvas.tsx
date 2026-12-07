@@ -23,6 +23,13 @@ const ParticleCanvas = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: fine)').matches;
+
     const colors = ['#00f5ff', '#a855f7', '#3b82f6', '#ec4899'];
     
     const resizeCanvas = () => {
@@ -32,7 +39,8 @@ const ParticleCanvas = () => {
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
+      const maxParticles = canvas.width < 768 ? 35 : 100;
+      const particleCount = Math.min(maxParticles, Math.floor((canvas.width * canvas.height) / 15000));
       
       for (let i = 0; i < particleCount; i++) {
         particles.push({
@@ -77,23 +85,25 @@ const ParticleCanvas = () => {
           }
         }
 
-        // Mouse interaction
-        const mdx = particles[i].x - mouse.x;
-        const mdy = particles[i].y - mouse.y;
-        const mDistance = Math.sqrt(mdx * mdx + mdy * mdy);
+        // Mouse interaction (desktop fine pointer only)
+        if (isFinePointer) {
+          const mdx = particles[i].x - mouse.x;
+          const mdy = particles[i].y - mouse.y;
+          const mDistance = Math.sqrt(mdx * mdx + mdy * mdy);
 
-        if (mDistance < 200) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(168, 85, 247, ${0.3 * (1 - mDistance / 200)})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          if (mDistance < 200 && mDistance > 0) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.3 * (1 - mDistance / 200)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
 
-          // Push particles away from mouse
-          const force = (200 - mDistance) / 200;
-          particles[i].vx += (mdx / mDistance) * force * 0.5;
-          particles[i].vy += (mdy / mDistance) * force * 0.5;
+            // Push particles away from mouse
+            const force = (200 - mDistance) / 200;
+            particles[i].vx += (mdx / mDistance) * force * 0.5;
+            particles[i].vy += (mdy / mDistance) * force * 0.5;
+          }
         }
       }
     };
@@ -148,13 +158,25 @@ const ParticleCanvas = () => {
     const handleResize = () => {
       resizeCanvas();
       createParticles();
+      if (prefersReducedMotion) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawConnections();
+        particlesRef.current.forEach(drawParticle);
+      }
     };
 
     resizeCanvas();
     createParticles();
-    animate();
+    if (prefersReducedMotion) {
+      drawConnections();
+      particlesRef.current.forEach(drawParticle);
+    } else {
+      animate();
+    }
 
-    window.addEventListener('mousemove', handleMouseMove);
+    if (isFinePointer && !prefersReducedMotion) {
+      window.addEventListener('mousemove', handleMouseMove);
+    }
     window.addEventListener('resize', handleResize);
 
     return () => {
@@ -169,7 +191,8 @@ const ParticleCanvas = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10"
+      aria-hidden="true"
+      className="fixed inset-0 -z-10 pointer-events-none"
       style={{ background: 'linear-gradient(180deg, #080c15 0%, #0f172a 50%, #080c15 100%)' }}
     />
   );
